@@ -6,3 +6,6 @@ AWS_ACCESS_KEY_ID=test \
 AWS_SECRET_ACCESS_KEY=test \
 FLOCI_STORAGE_SERVICES_S3_MODE=persistent \
 FLOCI_STORAGE_PERSISTENT_PATH=/app/data
+
+# The web console is provisioned separately from the main floci service, so it's disabled here to avoid confusion.
+ENV FLOCI_SERVICES_UI_ENABLED=false

@@ -2,14 +2,19 @@ services:
   # Notice how the service name, container name and repo directory (where the Dockerfile lives) all match.
   floci:
     container_name: floci
-    build: ../scripts/docker/floci/
+    build: ../scripts/docker/floci/floci/
     ports:
     - 4566:4566
     volumes:
     - floci-data:/app/data
-    - /var/run/docker.sock:/var/run/docker.sock
-    group_add:
-    - "1001"
+
+  floci-ui:
+    container_name: floci-ui
+    build: ../scripts/docker/floci/floci-ui/
+    ports:
+    - 4500:4500
+    depends_on:
+    - floci
 
 volumes:
   floci-data:
