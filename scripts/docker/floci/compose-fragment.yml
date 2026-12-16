@@ -7,6 +7,9 @@ services:
     - 4566:4566
     volumes:
     - floci-data:/app/data
+    - /var/run/docker.sock:/var/run/docker.sock
+    group_add:
+    - "1001"
 
 volumes:
   floci-data:
