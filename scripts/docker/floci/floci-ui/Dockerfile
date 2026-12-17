@@ -1,4 +1,4 @@
-FROM floci/floci-ui:0.11.0
+FROM floci/floci-ui:0.11.0@sha256:aaa959278e56b1fc8db7b556d3654f6681483d86e993ce9b49aec9cba89d0c97
 
 ENV AWS_ENDPOINT_URL=http://floci:4566 \
     AWS_DEFAULT_REGION=us-east-1 \
