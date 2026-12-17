@@ -2,7 +2,7 @@ FROM floci/floci-ui:0.11.0@sha256:aaa959278e56b1fc8db7b556d3654f6681483d86e993ce
 
 ENV AWS_ENDPOINT_URL=http://floci:4566 \
     AWS_DEFAULT_REGION=us-east-1 \
-    AWS_ACCESS_KEY_ID=test \
-    AWS_SECRET_ACCESS_KEY=test
-    
+    AWS_ACCESS_KEY_ID=super \
+    AWS_SECRET_ACCESS_KEY=secretkey
+
 EXPOSE 4500
