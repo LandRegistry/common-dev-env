@@ -13,8 +13,6 @@ services:
     build: ../scripts/docker/floci/floci-ui/
     ports:
     - 4500:4500
-    depends_on:
-    - floci
 
 volumes:
   floci-data:
