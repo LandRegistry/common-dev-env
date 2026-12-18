@@ -413,7 +413,6 @@ Data remains available provided the _volume is not removed_. Removing the persis
 The Floci web console is provisioned as a separate Docker service and is available at <http://localhost:4500>.
 - Running the console independently avoids requiring the Floci emulator to access the - Docker socket to create the UI container.
 - The web console connect to Floci through the internal Docker network.
-- Floci UI is enabled through the Floci Dockerfile: [Line to enable Floci UI](https://github.com/AShaww/common-dev-env/blob/4b9c7aa872f987858bb43bde93d935211b210bc3/scripts/docker/floci/floci/Dockerfile#L11)
 - Application-specific S3 buckets should continue to be provisioned using floci-init-fragment.sh.
 
 #### Other files
