@@ -393,7 +393,7 @@ The GOV.UK One Login simulator is a development tool that lets you run end-to-en
 
 See [documentation](https://github.com/govuk-one-login/simulator).
 
-###### floci
+##### Floci
 
 **`/fragments/floci-init-fragment.sh`**
 
@@ -402,6 +402,18 @@ See [documentation](https://github.com/govuk-one-login/simulator).
 For any configuration (such as new buckets) necessary before application startup, you can use a `floci-init-fragment.sh` to perform this provisioning; like [this example](snippets/floci-init-fragment.sh). Floci provisioning is performed using the aws cli.
 
 Floci is available at <http://floci:4566> within the Docker network, and <http://localhost:4566> on the host.
+
+#### Persistent storage
+
+Floci is configured to persist S3 buckets and objects between container recreations using a Docker-managed volume mounted at /app/data.
+Data remains available provided the _volume is not removed_. Removing the persistent volume will delete locally stored Floci data.
+
+#### Floci Web/UI console
+
+The Floci web console is provisioned as a separate Docker service and is available at <http://localhost:4500>.
+- Running the console independently avoids requiring the Floci emulator to access the - Docker socket to create the UI container.
+- The web console connect to Floci through the internal Docker network.
+- Application-specific S3 buckets should continue to be provisioned using floci-init-fragment.sh.
 
 #### Other files
 
